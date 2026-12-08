@@ -1,0 +1,359 @@
+body { margin: 0; }
+
+@font-face { font-family: 'Manrope'; src: url('assets/Manrope-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('assets/CormorantGaramond-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+#kombinle-site {
+  --page: #fbfaf7;
+  --ink: #232920;
+  --muted: #525a4d;
+  --olive: #465440;
+  --line: #e1e1d8;
+  --sage: #e9ede3;
+  color: var(--ink);
+  background: var(--page);
+  font: 400 15px/1.55 'Manrope', system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+#kombinle-site *, #kombinle-site *::before, #kombinle-site *::after { box-sizing: border-box; }
+#kombinle-site h1, #kombinle-site h2, #kombinle-site p, #kombinle-site figure { margin: 0; }
+#kombinle-site h1, #kombinle-site h2, #kombinle-site .wordmark { font-family: 'Cormorant', Georgia, serif; font-weight: 500; }
+#kombinle-site p { color: var(--muted); }
+#kombinle-site .top { position: sticky; top: 0; z-index: 2; background: var(--page); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px clamp(14px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+#kombinle-site .wordmark { font-size: clamp(25px, 4vw, 34px); line-height: 1; letter-spacing: -.065em; }
+#kombinle-site .wordmark span { color: var(--olive); }
+#kombinle-site nav { display: flex; align-items: center; gap: clamp(8px, 3vw, 24px); }
+#kombinle-site a { color: var(--ink); text-decoration-color: #a1a593; text-underline-offset: .22em; }
+#kombinle-site button { font: inherit; cursor: pointer; }
+#kombinle-site button:focus-visible, #kombinle-site a:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+#kombinle-site .start { display: inline-flex; align-items: center; text-decoration: none; min-height: 40px; padding: 7px 15px; border: 0; border-radius: 999px; background: var(--olive); color: #fff; font-size: 13px; white-space: nowrap; }
+#kombinle-site .start span { margin-left: 4px; }
+#kombinle-site .headline { padding: clamp(24px, 4.5vw, 44px) 12px 24px; text-align: center; }
+#kombinle-site h1 { font-size: clamp(42px, 7.6vw, 79px); line-height: .92; letter-spacing: -.06em; }
+#kombinle-site .headline p { margin-top: 11px; }
+#kombinle-site .compare { margin-inline: auto; width: min(100% - 28px, 866px); }
+#kombinle-site .photo-stage { display: grid; justify-items: center; overflow: hidden; border-radius: 24px; background: linear-gradient(100deg, #e6d6c6, #d2b99b 48%, #e9d7c1); }
+#kombinle-site .photos { width: min(100%, 350px); position: relative; --x: 50%; --y: 32%; --lens: 81px; }
+#kombinle-site .photos img { display: block; width: 100%; height: auto; }
+#kombinle-site .photos[data-touch-spotlight] { touch-action: pan-y pinch-zoom; user-select: none; }
+#kombinle-site .after { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+#kombinle-site .photos[data-view="full"] .after { opacity: 1; }
+@supports (mask-image: radial-gradient(black, transparent)) {
+  #kombinle-site .photos[data-view="spot"] .after { opacity: 1; mask-image: radial-gradient(circle var(--lens) at var(--x) var(--y), #000 66%, transparent 100%); }
+}
+#kombinle-site .compare > figcaption { min-height: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 3px 12px 0; color: var(--muted); font-size: 13px; }
+#kombinle-site .compare-toggle { min-height: 42px; border: 0; background: transparent; color: var(--olive); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+#kombinle-site .compare-toggle [aria-hidden] { margin-inline-start: 5px; }
+#kombinle-site .compare-toggle:disabled { opacity: .55; cursor: default; }
+#kombinle-site .wardrobe { scroll-margin-top: 72px; padding: 50px clamp(18px, 6vw, 74px) 48px; text-align: center; }
+#kombinle-site h2 { font-size: clamp(32px, 5.8vw, 56px); line-height: .98; letter-spacing: -.045em; }
+#kombinle-site .section-heading p { margin-top: 12px; }
+#kombinle-site .rack {
+  max-width: 1240px;
+  margin: 30px auto 0;
+}
+#kombinle-site .rail {
+  --steel: #777866;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(4px, 1vw, 16px);
+  padding: 10px clamp(5px, 2vw, 24px) 18px;
+}
+#kombinle-site .rail::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  inset-inline: 2px;
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(#abae9d, #727661 78%, #5a604e);
+  pointer-events: none;
+}
+#kombinle-site .suspended {
+  position: relative;
+  min-width: 0;
+}
+#kombinle-site .hanging-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  perspective: 650px;
+}
+#kombinle-site .hanging-piece {
+  display: grid;
+  grid-template-rows: 41px 1fr;
+  width: calc(100% + clamp(0px, 2.7vw - 16px, 28px));
+  justify-self: center;
+  pointer-events: none;
+  transform: translateZ(0) rotateY(-36deg);
+  transform-origin: 50% 3px;
+  transition: transform .4s cubic-bezier(.22,.78,.24,1);
+}
+#kombinle-site .hanger { display: block; position: relative; justify-self: center; width: 48px; height: 41px; }
+#kombinle-site .hanger::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: -4px;
+  width: 12px;
+  height: 23px;
+  border: 2px solid var(--steel);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 12px 12px 0 0;
+}
+#kombinle-site .hanger::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: var(--steel);
+  clip-path: polygon(50% 0, 100% 92%, 100% 100%, 50% 11%, 0 100%, 0 92%);
+}
+#kombinle-site .garment-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--page);
+  box-shadow: 0 7px 15px #23292013;
+}
+#kombinle-site .rail img { display: block; width: 100%; height: auto; }
+#kombinle-site .tile-caption { display: grid; align-content: start; gap: 5px; padding: clamp(7px, 1.1vw, 13px); }
+#kombinle-site .tile-caption strong { font-size: clamp(14px, 2vw, 18px); font-weight: 600; }
+#kombinle-site .tile-caption > span { color: var(--muted); font-size: 13px; }
+#kombinle-site .suspended:has(.hanging-card[aria-pressed="true"], .hanging-card:focus-visible) { z-index: 1; }
+#kombinle-site .hanging-card:is([aria-pressed="true"], :focus-visible) .hanging-piece { transform: translateZ(14px) rotateY(0); }
+#kombinle-site .hanging-card[aria-pressed="true"] .garment-tile { border-color: var(--olive); }
+@media (hover: hover) and (pointer: fine) {
+  #kombinle-site .suspended:hover { z-index: 2; }
+  #kombinle-site .suspended:hover .hanging-piece { transform: translateZ(14px) rotateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kombinle-site .rail .hanging-piece { width: 100%; transform: none; transition: none; }
+}
+#kombinle-site .rack-detail { display: none; }
+@media (max-width: 720px) {
+  #kombinle-site .wardrobe { padding-inline: 12px; }
+  #kombinle-site .rail { gap: clamp(3px, .8vw, 7px); padding-inline: 5px; }
+  #kombinle-site .hanging-piece { width: 100%; grid-template-rows: 28px auto; }
+  #kombinle-site .hanger { width: 28px; height: 28px; }
+  #kombinle-site .hanger::before { left: 13px; top: -3px; width: 9px; height: 17px; }
+  #kombinle-site .hanger::after { height: 14px; }
+  #kombinle-site .garment-tile { display: block; border-radius: 8px; }
+  #kombinle-site .rail img { aspect-ratio: 3 / 4; object-fit: contain; background: #eeebe4; }
+  #kombinle-site .tile-caption { display: none; }
+  #kombinle-site .rack-detail {
+    display: block;
+    width: min(100%, 360px);
+    min-height: 96px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--sage);
+  }
+  #kombinle-site .rack-detail p { font-size: 13px; margin-top: 4px; }
+}
+#kombinle-site .story {
+  scroll-margin-top: 66px;
+  padding: clamp(38px, 6vw, 76px) clamp(18px, 6vw, 74px);
+  background: #f1eee7;
+}
+#kombinle-site .story-heading { margin-bottom: clamp(26px, 5vw, 58px); text-align: center; }
+#kombinle-site .story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 92px);
+  max-width: 1060px;
+  margin-inline: auto;
+}
+#kombinle-site .story[data-enhanced] .story-visual { position: sticky; top: 92px; }
+#kombinle-site .story-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e3ddcf;
+  isolation: isolate;
+}
+#kombinle-site .story-photo, #kombinle-site .story-pieces { position: absolute; inset: 0; width: 100%; height: 100%; }
+#kombinle-site .story-photo { display: block; object-fit: cover; transition: opacity .36s ease; }
+#kombinle-site .story-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(5px, 1vw, 16px);
+  padding: clamp(8px, 2.1vw, 28px);
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+#kombinle-site .story-stage:not([data-step="photo"]) .story-photo { opacity: 0; }
+#kombinle-site .story-stage:not([data-step="photo"]) .story-pieces { opacity: 1; }
+#kombinle-site .story-piece {
+  --from-x: 0;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: var(--page);
+  transform: translate(var(--from-x), 14px) scale(.94);
+  transition: transform .46s cubic-bezier(.22,.78,.24,1);
+}
+#kombinle-site .story-piece:first-child { --from-x: 18px; }
+#kombinle-site .story-piece:last-child { --from-x: -18px; }
+#kombinle-site .story-stage:not([data-step="photo"]) .story-piece { transform: none; }
+#kombinle-site .story-piece img { display: block; width: 100%; height: auto; border-radius: 9px; }
+#kombinle-site .story-piece figcaption { min-height: 67px; padding: 7px 3px 0; text-align: center; font-size: clamp(11px, 1.25vw, 13px); }
+#kombinle-site .anchor-label { display: block; visibility: hidden; color: var(--olive); font-size: 11px; }
+#kombinle-site .story-stage[data-step="outfit"] .story-anchor { border-color: var(--olive); }
+#kombinle-site .story-stage[data-step="outfit"] .anchor-label { visibility: visible; }
+#kombinle-site .story-caption { margin-top: 8px; font-size: 13px; }
+#kombinle-site .story-steps { margin: 0; padding: 0; list-style: none; }
+#kombinle-site .story-step {
+  display: grid;
+  align-items: center;
+  padding: 28px 0 28px clamp(12px, 2.5vw, 27px);
+  border-inline-start: 2px solid #d8d2c5;
+  scroll-margin-top: 100px;
+}
+#kombinle-site .story[data-enhanced] .story-step { min-height: clamp(210px, 52vh, 420px); }
+#kombinle-site .story-step[aria-current="step"] { border-inline-start-color: var(--olive); }
+#kombinle-site .story-step h3 { margin: 0 0 10px; font: 500 clamp(30px, 4vw, 48px)/.97 Cormorant, Georgia, serif; letter-spacing: -.04em; }
+#kombinle-site .story-step .start { margin-top: 17px; }
+@media (max-width: 740px) {
+  #kombinle-site .story-layout { grid-template-columns: 1fr; max-width: 460px; gap: 10px; }
+  #kombinle-site .story[data-enhanced] .story-visual { top: 66px; z-index: 1; padding: 7px 0 8px; background: #f1eee7; }
+  #kombinle-site .story-stage { width: min(100%, 55svh * 4 / 3); margin-inline: auto; }
+  #kombinle-site .story-caption { text-align: center; }
+  #kombinle-site .story[data-enhanced] .story-step { min-height: 170px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #kombinle-site .top { position: static; }
+  #kombinle-site .story { scroll-margin-top: 0; }
+  #kombinle-site .story[data-enhanced] .story-visual { position: static; padding: 0; }
+  #kombinle-site .story-stage { width: min(100%, 62svh * 4 / 3); margin-inline: auto; }
+  #kombinle-site .story-caption { text-align: center; }
+  #kombinle-site .story[data-enhanced] .story-step { min-height: 0; padding-block: 16px; }
+  #kombinle-site .story-step h3 { font-size: clamp(28px, 4vw, 36px); }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 540px) {
+  #kombinle-site .story-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+    gap: clamp(16px, 4vw, 40px);
+  }
+  #kombinle-site .story[data-enhanced] .story-visual { position: sticky; top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kombinle-site .story-stage * { transition: none; }
+}
+#kombinle-site .questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 24px clamp(24px, 6vw, 88px);
+  padding: clamp(36px, 6vw, 78px) max(18px, calc((100% - 940px) / 2));
+  background: var(--sage);
+}
+#kombinle-site .question-list details { border-block-end: 1px solid #c4c9be; }
+#kombinle-site .question-list details:first-child { border-block-start: 1px solid #c4c9be; }
+#kombinle-site .question-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+#kombinle-site .question-list summary::-webkit-details-marker { display: none; }
+#kombinle-site .question-list summary::after { content: '+' / ''; color: var(--olive); font-size: 22px; line-height: 1; }
+#kombinle-site .question-list details[open] summary::after { content: '−' / ''; }
+#kombinle-site .question-list details p { padding: 0 20px 15px 0; }
+#kombinle-site .site-footer {
+  max-width: 980px;
+  margin-inline: auto;
+  padding: clamp(40px, 7vw, 80px) 20px;
+  text-align: center;
+}
+#kombinle-site .site-footer .start { margin-top: 24px; padding-inline: 20px; }
+#kombinle-site .gemini-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 40px);
+  margin-top: 26px;
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--sage);
+  text-align: left;
+}
+#kombinle-site .gemini-copy h3 {
+  margin: 0 0 8px;
+  font: 500 clamp(25px, 3.6vw, 34px)/1.05 'Cormorant', Georgia, serif;
+}
+#kombinle-site .gemini-copy .gemini-requirement { margin-top: 10px; font-size: 13px; }
+#kombinle-site .gemini-preview {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--page);
+}
+#kombinle-site .gemini-preview-title { display: block; margin-bottom: 10px; font-weight: 700; }
+#kombinle-site .gemini-preview-states { display: grid; }
+#kombinle-site .gemini-preview-states > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+}
+#kombinle-site .gemini-preview-states > .gemini-preview-action { justify-content: space-between; border-color: var(--line); opacity: 0; }
+#kombinle-site .gemini-preview-connected { background: var(--sage); color: var(--olive); }
+@media (prefers-reduced-motion: no-preference) {
+  #kombinle-site .gemini-preview[data-demo="ready"] .gemini-preview-action { opacity: 1; }
+  #kombinle-site .gemini-preview[data-demo="ready"] .gemini-preview-connected { opacity: 0; }
+  #kombinle-site .gemini-preview[data-demo="playing"] .gemini-preview-action { animation: gemini-preview-fade 1.55s ease-out reverse both; }
+  #kombinle-site .gemini-preview[data-demo="playing"] .gemini-preview-connected { animation: gemini-preview-fade 1.55s ease-in both; }
+}
+@keyframes gemini-preview-fade {
+  0%, 30% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
+@media (max-width: 620px) {
+  #kombinle-site .questions, #kombinle-site .gemini-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  #kombinle-site .top {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 12px;
+  }
+  #kombinle-site .top nav { flex-wrap: wrap; gap: 4px 9px; font-size: 13px; }
+  #kombinle-site .top nav a { display: inline-flex; min-height: 44px; align-items: center; }
+  #kombinle-site .top nav .start { padding-inline: 10px; }
+}
+@media (max-width: 300px) {
+  #kombinle-site .top { position: static; }
+  #kombinle-site .top nav { flex-basis: 100%; justify-content: space-between; }
+}
+@media (pointer: coarse) {
+  #kombinle-site .start, #kombinle-site .compare-toggle { min-height: 44px; }
+}

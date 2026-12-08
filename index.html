@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kombinle ile dolabındaki parçaları yeni eşleşmelerle keşfet.">
+  <title>Kombinle — Dolabında yeni bir kombin var</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="reveal.js?v=9" defer></script>
+</head>
+<body>
+<div id="kombinle-site" lang="tr">
+  <header class="top">
+    <span class="wordmark">kombinle<span>.</span></span>
+    <nav aria-label="Tanıtım bölümleri">
+      <a href="#dolap">Nasıl çalışır?</a>
+      <a class="start" href="#fotograftan-kombine">Örnek akışı incele <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="kombinle-title">
+      <div class="headline">
+        <h1 id="kombinle-title">Dolabında yeni<br>bir kombin var.</h1>
+        <p>Aynı pantolon. İki farklı kombin.</p>
+      </div>
+      <figure class="compare" aria-label="Aynı pantolonla iki kombin karşılaştırması">
+        <div class="photo-stage" aria-label="Kombin fotoğrafı karşılaştırması">
+          <div class="photos" id="kombinle-photos">
+            <img class="before" src="assets/ilk-kombin-720.webp"
+              srcset="assets/ilk-kombin-480.webp 480w, assets/ilk-kombin-720.webp 720w, assets/ilk-kombin.webp?v=2 1000w"
+              sizes="(max-width: 378px) calc(100vw - 28px), 350px"
+              width="1000" height="1250" fetchpriority="high" draggable="false" alt="Gri pantolon, çizgili kazak ve açık renk spor ayakkabı">
+            <img class="after" src="assets/kombinle-onerisi-720.webp"
+              srcset="assets/kombinle-onerisi-480.webp 480w, assets/kombinle-onerisi-720.webp 720w, assets/kombinle-onerisi.webp?v=2 1000w"
+              sizes="(max-width: 378px) calc(100vw - 28px), 350px"
+              width="1000" height="1250" decoding="async" draggable="false" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <figcaption aria-label="Karşılaştırma denetimleri">
+          <span class="hint" aria-live="polite">İlk kombin</span>
+          <button class="compare-toggle" type="button" aria-pressed="false" aria-controls="kombinle-photos" disabled><span class="compare-label">Öneriyi gör</span><span aria-hidden="true">↗</span></button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wardrobe" id="dolap" aria-labelledby="kombinle-wardrobe-title">
+      <div class="section-heading">
+        <h2 id="kombinle-wardrobe-title">Dolabınla neler yapabilirsin?</h2>
+        <p>Parçalarını ekle, birlikte giy ve günlerini planla.</p>
+      </div>
+      <div class="rack">
+        <div class="rail" role="group" aria-label="Askıdaki özellik kartları">
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-add" aria-describedby="kombinle-rack-add-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/ekru-triko.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-add">Dolabını oluştur</strong><span id="kombinle-rack-add-detail">Bir fotoğraftaki kıyafetleri ayırıp tek tek dolabına ekle.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-pick" aria-describedby="kombinle-rack-pick-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/zeytin-ceket.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-pick">Kombinini bul</strong><span id="kombinle-rack-pick-detail">Bir yıldız parça seç, havaya ve tarzına uygun eşleşmeler gör.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-daily" aria-describedby="kombinle-rack-daily-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/beyaz-tisort.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-daily">Günlük İlham</strong><span id="kombinle-rack-daily-detail">Günün havasına ve seçtiğin tarza göre dolabından bir öneri al.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-change" aria-describedby="kombinle-rack-change-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/beyaz-sneaker.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-change">Tek parçayı değiştir</strong><span id="kombinle-rack-change-detail">Kombindeki bir parçayı dolabındaki başka bir parçayla değiştir.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-calendar" aria-describedby="kombinle-rack-calendar-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/tas-pantolon.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-calendar">Kombin Takvimi</strong><span id="kombinle-rack-calendar-detail">Sevdiğin kombinleri giyeceğin günlere ekle.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="suspended">
+            <button class="hanging-card" type="button" aria-pressed="false" aria-labelledby="kombinle-rack-trip" aria-describedby="kombinle-rack-trip-detail">
+              <span class="hanging-piece">
+                <span class="hanger" aria-hidden="true"></span>
+                <span class="garment-tile">
+                  <img src="assets/kahve-canta.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                  <span class="tile-caption"><strong id="kombinle-rack-trip">Tatil Planı</strong><span id="kombinle-rack-trip-detail">Valizine sığacak parçalarla gün gün kombin planla.</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="rack-detail">
+        <strong></strong>
+        <p></p>
+      </div>
+    </section>
+
+    <section class="story" id="fotograftan-kombine" aria-labelledby="kombinle-story-title">
+      <div class="section-heading story-heading">
+        <h2 id="kombinle-story-title">Bir fotoğraftan kombine.</h2>
+        <p>Tek bir fotoğrafla başlayıp dolabındaki parçaları yeni bir şekilde eşleştir.</p>
+      </div>
+      <div class="story-layout">
+        <div class="story-visual" aria-hidden="true">
+          <div class="story-stage" data-step="photo">
+            <img class="story-photo" src="assets/fotograftan-kombine.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
+            <div class="story-pieces">
+              <figure class="story-piece story-anchor">
+                <img src="assets/zeytin-ceket.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                <figcaption>Zeytin yeşili ceket<span class="anchor-label">Yıldız parça</span></figcaption>
+              </figure>
+              <figure class="story-piece">
+                <img src="assets/beyaz-tisort.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                <figcaption>Beyaz tişört</figcaption>
+              </figure>
+              <figure class="story-piece">
+                <img src="assets/tas-pantolon.webp" width="390" height="260" alt="" loading="lazy" decoding="async">
+                <figcaption>Taş rengi pantolon</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="story-caption">Örnek fotoğraf</p>
+        </div>
+        <ol class="story-steps">
+          <li class="story-step" data-story-step="photo" aria-current="step">
+            <div>
+              <h3>Bir fotoğraf ekle.</h3>
+              <p>Örneğimizde zeytin yeşili bir ceket, beyaz tişört ve taş rengi pantolon aynı karede.</p>
+            </div>
+          </li>
+          <li class="story-step" data-story-step="pieces">
+            <div>
+              <h3>Parçaları dolabına al.</h3>
+              <p>Kombinle üç parçayı ayırır. Ceket, tişört ve pantolonu gardırobunda ayrı ayrı kullanabilirsin.</p>
+            </div>
+          </li>
+          <li class="story-step" data-story-step="outfit">
+            <div>
+              <h3>Ceketinle bir kombin kur.</h3>
+              <p>Ceketi yıldız parça seçtik. Beyaz tişört ceketin rengini öne çıkarıyor, taş rengi pantolon da yeşille yumuşak bir geçiş sağlıyor.</p>
+              <a class="start" href="#ilk-kombin">Gemini bağlantısını incele <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="questions" aria-labelledby="kombinle-questions-title">
+      <h2 id="kombinle-questions-title">Başlamadan önce</h2>
+      <div class="question-list">
+        <details>
+          <summary>Öneriyi kendi dolabımla sınırlayabilir miyim?</summary>
+          <p>Evet. Kombin oluştururken <strong>Yalnızca dolabımdaki parçaları öner</strong> seçeneğini işaretle.</p>
+        </details>
+        <details>
+          <summary>Dolabıma telefondan da ulaşabilir miyim?</summary>
+          <p>Web ve telefonda aynı hesapla giriş yaptığında gardırobun otomatik olarak eşitlenir.</p>
+        </details>
+        <details>
+          <summary>Gemini’yi nereden bağlarım?</summary>
+          <p><strong>Ben → Gemini bağlantısı</strong> bölümüne git. Web önizlemesinde Google ile otomatik bağlanabilir, istersen kendi Gemini API anahtarını da ekleyebilirsin.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <section id="ilk-kombin" aria-labelledby="kombinle-first-outfit-title">
+      <h2 id="kombinle-first-outfit-title">Gemini bağlantısı nasıl çalışır?</h2>
+      <div class="gemini-card">
+        <div class="gemini-copy">
+          <h3>Google ile Gemini’yi bağla</h3>
+          <p>Web önizlemesinde hesabına gir, ardından <strong>Ben → Gemini bağlantısı</strong> bölümünden <strong>Google ile otomatik bağla</strong> seçeneğini kullan. API anahtarını elle girmeden fotoğrafından parça ayırabilir ve dolabına uygun kombin önerileri alabilirsin.</p>
+          <p class="gemini-requirement">Google hesabında iki adımlı doğrulama açık olmalı.</p>
+        </div>
+        <div class="gemini-preview" aria-hidden="true">
+          <span class="gemini-preview-title">Gemini bağlantısı</span>
+          <div class="gemini-preview-states">
+            <span class="gemini-preview-action">Google ile otomatik bağla <span>↗</span></span>
+            <span class="gemini-preview-connected"><span>✓</span> Gemini bağlı</span>
+          </div>
+        </div>
+      </div>
+      <a class="start" href="#dolap">Özelliklere geri dön <span aria-hidden="true">↗</span></a>
+    </section>
+  </footer>
+</div>
+</body>
+</html>
